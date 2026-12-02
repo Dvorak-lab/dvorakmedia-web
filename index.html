@@ -112,6 +112,7 @@
   .vcards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   .vcard{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
   .vcard .thumb{aspect-ratio:16/9;background:var(--bg-3) center/cover;position:relative}
+  .vcard .thumb::after{content:"▶";position:absolute;right:14px;bottom:10px;font-size:13px;color:var(--text);opacity:.8}
   .vcard div.t{padding:18px 20px 22px}
   .vcard h3{font-size:22px;margin-bottom:6px}
   .vcard p{color:var(--muted);font-size:15px}
@@ -239,7 +240,14 @@
       <div><div class="eyebrow">Video</div><h2>Světla, kamera, akce</h2></div>
       <p>Firemní a reklamní videa, záznamy a živé přenosy konferencí. Od natáčení po finální střih a barvy.</p>
     </div>
-    <!-- Showreel: až bude video, vložit sem blok .showreel s iframem z YouTube/Vimea -->
+    <!-- SEM přijde showreel: nahradit blok iframem z YouTube/Vimea -->
+    <div class="showreel reveal" id="showreel">
+      <div class="inner">
+        <div class="play"></div>
+        <strong>Showreel 2026</strong>
+        <small>Sem vložíme tvůj showreel z YouTube nebo Vimea</small>
+      </div>
+    </div>
     <div class="vcards">
       <div class="vcard reveal"><div class="thumb" data-img="a8609c_6824db7cc8684b67ae8088335c2759ee~mv2.jpg"></div><div class="t"><h3>Reklamní spoty</h3><p>Krátká videa pro sociální sítě a kampaně.</p></div></div>
       <div class="vcard reveal"><div class="thumb" data-img="a8609c_a1cb3906388343cf80c2f29a727c90c1~mv2.jpg"></div><div class="t"><h3>Gastro &amp; bar video</h3><p>Atmosféra podniku a příprava jídel a drinků. Pro web, sociální sítě i kampaně.</p></div></div>
@@ -386,6 +394,7 @@ const src = (f, w) => LOCAL[f] ? `${LOCAL[f]}${w <= 900 ? "-nahled" : ""}.webp` 
 
 /* Hero + doplňkové obrázky */
 document.getElementById("heroBg").style.backgroundImage = `url(${src("a8609c_3e9928ae72454552a8106fe808df947c~mv2.jpg",2200)})`;
+document.getElementById("showreel").style.backgroundImage = `url(${src("a8609c_c2eaf4b4818a464396779649c7d08ccd~mv2.jpg",1800)})`;
 document.getElementById("aboutPhoto").style.backgroundImage = "url(fotky/jakub-dvorak.webp)";
 document.querySelectorAll("[data-img]").forEach(el => el.style.backgroundImage = `url(${src(el.dataset.img,900)})`);
 document.getElementById("yr").textContent = new Date().getFullYear();
