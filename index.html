@@ -66,6 +66,10 @@
   .logo{text-decoration:none;display:flex;flex-direction:column;line-height:1.1}
   .logo b{font-family:"Fraunces",serif;font-weight:500;font-size:21px}
   .logo span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .logo-row{flex-direction:row;align-items:center;gap:12px}
+  .logo-row img{height:42px;width:auto}
+  .logo .logo-txt{display:flex;flex-direction:column;font-size:inherit;letter-spacing:normal;text-transform:none;color:var(--text)}
+  .kontakt-logo{width:120px;height:auto;margin:0 auto 22px}
   .nav ul{display:flex;gap:30px;list-style:none;align-items:center}
   .nav ul a{text-decoration:none;font-size:14px;color:#d9d5ce;transition:color .2s}
   .nav ul a:hover{color:var(--text)}
@@ -199,7 +203,7 @@
 
 <header id="top">
   <div class="wrap nav">
-    <a href="#" class="logo"><b>Jakub Dvořák</b><span>foto &amp; video</span></a>
+    <a href="#" class="logo logo-row"><img src="ikony/logo-male.webp" alt="" width="42" height="43"><span class="logo-txt"><b>Jakub Dvořák</b><span>foto &amp; video</span></span></a>
     <button class="burger" aria-label="Menu">☰</button>
     <ul>
       <li><a href="#portfolio">Portfolio</a></li>
@@ -321,6 +325,7 @@
 
 <section id="kontakt">
   <div class="wrap reveal">
+    <img class="kontakt-logo" src="ikony/logo.webp" alt="Logo Jakub Dvořák – foto &amp; video" width="120" height="122" loading="lazy">
     <div class="eyebrow">Kontakt</div>
     <h2>Pojďme spolu něco vytvořit</h2>
     <p>Napište mi, co potřebujete nafotit nebo natočit. Ozvu se do 24 hodin s návrhem a cenou.</p>
