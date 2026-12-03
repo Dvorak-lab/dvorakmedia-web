@@ -119,6 +119,12 @@
   .play{width:84px;height:84px;border-radius:50%;border:1px solid var(--text);display:grid;place-items:center;margin:0 auto 18px}
   .play::after{content:"";border-left:20px solid var(--text);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:6px}
   .showreel small{color:var(--muted);display:block;margin-top:6px}
+  .showreel{cursor:pointer}
+  .showreel .play{transition:transform .25s,background .25s}
+  .showreel:hover .play,.showreel:focus-visible .play{transform:scale(1.08);background:rgba(210,167,106,.2);border-color:var(--accent)}
+  .showreel.playing{cursor:default}
+  .showreel.playing::before{display:none}
+  .showreel video{position:absolute;inset:0;width:100%;height:100%;background:#000}
   .vcards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   .vcard{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
   .vcard .thumb{aspect-ratio:16/9;background:var(--bg-3) center/cover;position:relative}
@@ -250,8 +256,7 @@
       <div><div class="eyebrow">Video</div><h2>Světla, kamera, akce</h2></div>
       <p>Firemní a reklamní videa, záznamy a živé přenosy konferencí. Od natáčení po finální střih a barvy.</p>
     </div>
-    <!-- SEM přijde showreel: nahradit blok iframem z YouTube/Vimea -->
-    <div class="showreel reveal" id="showreel">
+    <div class="showreel reveal" id="showreel" role="button" tabindex="0" aria-label="Přehrát Showreel 2026">
       <div class="inner">
         <div class="play"></div>
         <strong>Showreel 2026</strong>
@@ -404,7 +409,18 @@ const src = (f, w) => LOCAL[f] ? `${LOCAL[f]}${w <= 900 ? "-nahled" : ""}.webp` 
 
 /* Hero + doplňkové obrázky */
 document.getElementById("heroBg").style.backgroundImage = `url(${src("a8609c_3e9928ae72454552a8106fe808df947c~mv2.jpg",2200)})`;
-document.getElementById("showreel").style.backgroundImage = `url(${src("a8609c_c2eaf4b4818a464396779649c7d08ccd~mv2.jpg",1800)})`;
+(() => {
+  const box = document.getElementById("showreel");
+  box.style.backgroundImage = "url(video/showreel-poster.jpg)";
+  const play = () => {
+    if (box.classList.contains("playing")) return;
+    box.classList.add("playing");
+    box.removeAttribute("role"); box.removeAttribute("tabindex");
+    box.innerHTML = '<video src="video/showreel-2026.mp4" poster="video/showreel-poster.jpg" controls autoplay playsinline preload="auto"></video>';
+  };
+  box.addEventListener("click", play);
+  box.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); play(); } });
+})();
 document.getElementById("aboutPhoto").style.backgroundImage = "url(fotky/jakub-dvorak.webp)";
 document.querySelectorAll("[data-img]").forEach(el => el.style.backgroundImage = `url(${src(el.dataset.img,900)})`);
 document.getElementById("yr").textContent = new Date().getFullYear();
