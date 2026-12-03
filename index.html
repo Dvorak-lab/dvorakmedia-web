@@ -114,7 +114,7 @@
   /* Video */
   #video{background:var(--bg-2)}
   .showreel{position:relative;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:var(--bg-3) center/cover;display:grid;place-items:center;margin-bottom:28px}
-  .showreel::before{content:"";position:absolute;inset:0;background:rgba(22,23,26,.55)}
+  .showreel::before{content:"";position:absolute;inset:0;background:rgba(22,23,26,.35)}
   .showreel .inner{position:relative;text-align:center;padding:24px}
   .play{width:84px;height:84px;border-radius:50%;border:1px solid var(--text);display:grid;place-items:center;margin:0 auto 18px}
   .play::after{content:"";border-left:20px solid var(--text);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:6px}
@@ -411,12 +411,12 @@ const src = (f, w) => LOCAL[f] ? `${LOCAL[f]}${w <= 900 ? "-nahled" : ""}.webp` 
 document.getElementById("heroBg").style.backgroundImage = `url(${src("a8609c_3e9928ae72454552a8106fe808df947c~mv2.jpg",2200)})`;
 (() => {
   const box = document.getElementById("showreel");
-  box.style.backgroundImage = "url(video/showreel-poster.jpg)";
+  box.style.backgroundImage = "url(video/showreel-poster.jpg?v=2)";
   const play = () => {
     if (box.classList.contains("playing")) return;
     box.classList.add("playing");
     box.removeAttribute("role"); box.removeAttribute("tabindex");
-    box.innerHTML = '<video src="video/showreel-2026.mp4" poster="video/showreel-poster.jpg" controls autoplay playsinline preload="auto"></video>';
+    box.innerHTML = '<video src="video/showreel-2026.mp4" poster="video/showreel-poster.jpg?v=2" controls autoplay playsinline preload="auto"></video>';
   };
   box.addEventListener("click", play);
   box.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); play(); } });
