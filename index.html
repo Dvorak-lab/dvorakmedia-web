@@ -421,7 +421,7 @@ document.getElementById("heroBg").style.backgroundImage = `url(${src("a8609c_3e9
   box.addEventListener("click", play);
   box.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); play(); } });
 })();
-document.getElementById("aboutPhoto").style.backgroundImage = "url(fotky/jakub-dvorak.webp)";
+document.getElementById("aboutPhoto").style.backgroundImage = "url(fotky/jakub-dvorak.webp?v=2)";
 document.querySelectorAll("[data-img]").forEach(el => el.style.backgroundImage = `url(${src(el.dataset.img,900)})`);
 document.getElementById("yr").textContent = new Date().getFullYear();
 
